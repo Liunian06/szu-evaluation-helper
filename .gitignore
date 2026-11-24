@@ -1,0 +1,6 @@
+# 仅同步项目核心文件；其余本地快照、测试与开发产物不纳入 Git
+*
+!.gitignore
+!LICENSE
+!README.md
+!szu-evaluation-helper.js
