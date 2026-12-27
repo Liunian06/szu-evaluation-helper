@@ -639,6 +639,7 @@
         $$('.question-box').forEach((box) => {
             const lis = $$('li.options', box);
             if (!lis.length) return;
+            const questionText = textOf($('.question-box-header', box));
             const typeText = textOf($('.itemType', box));
             const isMultiple = typeText.indexOf('多选') >= 0;
 
@@ -649,7 +650,10 @@
                 return;
             }
 
-            const preferred = lis.filter((li) => li.getAttribute('choice') === 'choice1')[0] || lis[0];
+            let preferred = lis.filter((li) => li.getAttribute('choice') === 'choice1')[0] || lis[0];
+            if (questionText.includes("总体而言，你在本门课程中的收获程度如何")) {
+                preferred = lis.filter((li) => li.innerText.includes('收获非常大'))[0] || preferred;
+            }
             if (!preferred.classList.contains('selected')) {
                 selectOption(preferred);
             }
